@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cockpit Beauval · Social media 2027 (démo)</title>
+<script src="chart.umd.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#320064;--pink:#D7619C;--lav:#B9A0FA;--lav2:#EEE7FE;--yel:#F2C230;--bg:#F7F4FD;--mut:#6B5B86;--ok:#2E9E6A;--warn:#E08A00;--bad:#D14343;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.2px}header h1 span{color:var(--yel)}
+header .sub{font-size:12px;opacity:.8;margin-top:3px}
+.badge{background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+.controls{display:flex;gap:8px;align-items:center;font-size:13px}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--lav);color:var(--ink);background:#fff}
+nav{display:flex;gap:4px;padding:0 28px;background:#fff;border-bottom:1px solid #e7e0f5;overflow-x:auto}
+nav button{font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:14px 14px;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--ink);border-color:var(--pink)}
+main{padding:24px 28px;max-width:1320px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.grid{display:grid;gap:16px}.k6{grid-template-columns:repeat(6,1fr)}.c2{grid-template-columns:2fr 1fr}.c11{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1000px){.k6{grid-template-columns:repeat(2,1fr)}.c2,.c11,.c3{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(50,0,100,.06);border:1px solid #ece6f8}
+.card h3{margin:0 0 12px;font-size:14px;font-weight:700}
+.kpi .l{font-size:12px;color:var(--mut);font-weight:600}.kpi .v{font-size:26px;font-weight:800;margin:6px 0 2px}.kpi .d{font-size:12px;font-weight:600}
+.up{color:var(--ok)}.dn{color:var(--bad)}.neu{color:var(--mut)}
+.kpi .t{font-size:11px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--mut);font-weight:600;font-size:12px;padding:8px 6px;border-bottom:1px solid #ece6f8}td{padding:9px 6px;border-bottom:1px solid #f3eefb}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.p-meta{background:#E7F0FF;color:#1B5CC4}.p-tt{background:#FDE7F1;color:#B0306E}.p-ok{background:#E3F5EC;color:var(--ok)}.p-warn{background:#FFF2DC;color:var(--warn)}.p-bad{background:#FCE4E4;color:var(--bad)}.p-lav{background:var(--lav2);color:var(--ink)}
+.alert{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f3eefb;font-size:13px}.alert:last-child{border:0}.alert .ic{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+.alert b{display:block;margin-bottom:2px}.alert .m{color:var(--mut);font-size:12px}
+.post{border-radius:12px;overflow:hidden;border:1px solid #ece6f8;background:#fff;display:flex;flex-direction:column}
+.post .vis{height:150px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative}
+.post .vis .fmt{position:absolute;top:8px;left:8px;background:rgba(50,0,100,.85);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px}
+.post .vis .plat{position:absolute;top:8px;right:8px}
+.post .b{padding:12px}.post .b p{margin:0 0 8px;font-size:13px;font-weight:600;line-height:1.35}.post .st{display:flex;gap:10px;font-size:11px;color:var(--mut);flex-wrap:wrap}
+.post .boost{margin-top:8px;font-size:11px;font-weight:700}
+.bar{height:8px;border-radius:4px;background:var(--lav2);overflow:hidden}.bar i{display:block;height:100%;background:var(--pink)}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600}.flow span{background:var(--lav2);padding:8px 12px;border-radius:10px}.flow i{color:var(--pink);font-style:normal;font-weight:800}
+footer{text-align:center;font-size:11px;color:var(--mut);padding:24px}
+canvas{max-height:300px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Cockpit <span>ZooParc de Beauval</span> · Social media 2027</h1>
+    <div class="sub">Organique et paid au même endroit · Studio Sérendipité</div>
+  </div>
+  <div class="controls">
+    <span class="badge">Données fictives · démo</span>
+    <label>Période
+      <select id="period">
+        <option value="q1">T1 2027 (janv.–mars)</option>
+        <option value="mar">Mars 2027 · vague pandas</option>
+      </select>
+    </label>
+  </div>
+</header>
+<nav id="nav">
+  <button class="on" data-t="syn">Synthèse</button>
+  <button data-t="paid">Paid</button>
+  <button data-t="org">Organique</button>
+  <button data-t="aud">Audiences</button>
+  <button data-t="tests">Tests &amp; apprentissages</button>
+  <button data-t="agent">Agent IA</button>
+</nav>
+<main>
+
+<!-- SYNTHESE -->
+<section class="tab on" id="t-syn">
+  <div class="grid k6" id="kpis"></div>
+  <div class="grid c2" style="margin-top:16px">
+    <div class="card"><h3>CA attribué au social et investissement, par semaine</h3><canvas id="cRev"></canvas>
+      <div class="note">CA réconcilié chaque mois avec Eulerian. ROAS cible 4,3.</div></div>
+    <div class="card"><h3>Les 3 alertes du jour (agent IA)</h3><div id="alertsTop"></div></div>
+  </div>
+  <div class="grid c11" style="margin-top:16px">
+    <div class="card"><h3>Ventes par offre</h3><div style="height:260px"><canvas id="cOffer"></canvas></div></div>
+    <div class="card"><h3>Comment l'organique nourrit le paid</h3>
+      <div class="flow"><span>Post organique publié</span><i>→</i><span>Top 10 % d'engagement en 48 h</span><i>→</i><span>Boost Spark Ads / Partnership Ads</span><i>→</i><span>Audience de remarketing</span><i>→</i><span>Vente billet ou séjour hôtel</span></div>
+      <table style="margin-top:14px"><thead><tr><th>Ce mois-ci</th><th class="n">Posts</th><th class="n">Boostés</th><th class="n">CA attribué</th></tr></thead><tbody id="orgToPaid"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- PAID -->
+<section class="tab" id="t-paid">
+  <div class="grid c11">
+    <div class="card"><h3>Dépense par plateforme et par rôle</h3><canvas id="cSpend"></canvas></div>
+    <div class="card"><h3>Socle always-on contre vague</h3><canvas id="cSocle"></canvas></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Campagnes</h3>
+    <table><thead><tr><th>Campagne</th><th>Plateforme</th><th>Rôle</th><th class="n">Dépense</th><th class="n">Couverture</th><th class="n">CPM</th><th class="n">Vues complètes</th><th class="n">Ventes</th><th class="n">CA</th><th class="n">ROAS</th><th>Statut</th></tr></thead><tbody id="camps"></tbody></table>
+  </div>
+</section>
+
+<!-- ORGANIQUE -->
+<section class="tab" id="t-org">
+  <div class="grid k6" id="orgKpis"></div>
+  <div class="card" style="margin-top:16px"><h3>Les contenus qui marchent (exemples)</h3>
+    <div class="grid c3" id="posts"></div>
+    <div class="note">Visuels illustratifs. Dans le vrai cockpit : la vignette du post, ses chiffres, et s'il a été boosté en paid.</div>
+  </div>
+  <div class="grid c11" style="margin-top:16px">
+    <div class="card"><h3>Engagement par pilier éditorial</h3><canvas id="cPillar"></canvas></div>
+    <div class="card"><h3>Abonnés gagnés par semaine</h3><canvas id="cFollow"></canvas></div>
+  </div>
+</section>
+
+<!-- AUDIENCES -->
+<section class="tab" id="t-aud">
+  <div class="card"><h3>Performance par audience</h3>
+    <table><thead><tr><th>Audience</th><th>Cercle</th><th class="n">Dépense</th><th class="n">Taille</th><th class="n">CTR</th><th class="n">Coût / vente</th><th class="n">ROAS</th><th>Lecture</th></tr></thead><tbody id="auds"></tbody></table>
+  </div>
+  <div class="grid c11" style="margin-top:16px">
+    <div class="card"><h3>Exclusions actives</h3><table><tbody id="excl"></tbody></table></div>
+    <div class="card"><h3>Zone de visite : ventes par zone</h3><canvas id="cZone"></canvas></div>
+  </div>
+</section>
+
+<!-- TESTS -->
+<section class="tab" id="t-tests">
+  <div class="card"><h3>Budget tests : 35 k€ (10 % du budget 350 k€)</h3>
+    <div class="bar"><i style="width:31%"></i></div><div class="note">10,9 k€ engagés sur 35 k€ à fin mars.</div></div>
+  <div class="grid c3" id="tests" style="margin-top:16px"></div>
+  <div class="card" style="margin-top:16px"><h3>Ce qu'on a appris (et ce qu'on change)</h3><table><thead><tr><th>Apprentissage</th><th>Preuve</th><th>Ce qu'on change</th></tr></thead><tbody id="learn"></tbody></table></div>
+</section>
+
+<!-- AGENT -->
+<section class="tab" id="t-agent">
+  <div class="grid c2">
+    <div class="card"><h3>Journal de l'agent IA</h3><div id="alertsAll"></div><div class="note">L'agent signale, l'humain décide : chaque alerte est validée par un expert avant toute action.</div></div>
+    <div class="card"><h3>Ce que l'agent surveille chaque jour</h3>
+      <table><tbody>
+        <tr><td>Rythme de dépense vs plan</td><td><span class="pill p-ok">OK</span></td></tr>
+        <tr><td>Fatigue créative (fréquence &gt; 3,5)</td><td><span class="pill p-warn">1 alerte</span></td></tr>
+        <tr><td>Écart ROAS vs cible 4,3</td><td><span class="pill p-ok">OK</span></td></tr>
+        <tr><td>Posts organiques à booster</td><td><span class="pill p-lav">2 idées</span></td></tr>
+        <tr><td>Offres flash : exclusions acheteurs</td><td><span class="pill p-ok">OK</span></td></tr>
+        <tr><td>Tracking ventes (Experticket, Apaléo)</td><td><span class="pill p-ok">OK</span></td></tr>
+        <tr><td>Commentaires sensibles</td><td><span class="pill p-ok">0</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Démo · données fictives générées pour la présentation du 9 décembre 2026 · Studio Sérendipité pour le ZooParc de Beauval</footer>
+
+<script>
+const C={ink:'#320064',pink:'#D7619C',lav:'#B9A0FA',lav2:'#EEE7FE',yel:'#F2C230',mut:'#6B5B86',ok:'#2E9E6A'};
+Chart.defaults.font.family='Inter, system-ui, sans-serif';Chart.defaults.color=C.mut;Chart.defaults.plugins.legend.labels.boxWidth=12;
+const fmtE=v=>v>=1e6?(v/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' M€':v>=1e3?Math.round(v/1e3).toLocaleString('fr-FR')+' k€':v.toLocaleString('fr-FR')+' €';
+const fmtN=v=>v>=1e6?(v/1e6).toLocaleString('fr-FR',{maximumFractionDigits:1})+' M':v>=1e4?Math.round(v/1e3).toLocaleString('fr-FR')+' k':v.toLocaleString('fr-FR');
+
+const D={
+ q1:{label:'T1 2027',spend:96400,rev:441000,roas:4.57,tickets:9840,stays:612,reach:4.8e6,dSpend:'+12 %',dRev:'+18 %',dRoas:'+0,3 vs cible',dT:'+15 %',dS:'+22 %',dR:'+9 %',
+   weeks:['S1','S2','S3','S4','S5','S6','S7','S8','S9','S10','S11','S12','S13'],
+   wSpend:[4.2,4.4,6.8,9.1,5.2,4.9,5.0,5.3,9.8,12.4,11.6,9.4,8.3],
+   wRev:[17,19,28,41,23,22,22,25,46,63,58,43,34]},
+ mar:{label:'Mars 2027',spend:51500,rev:244000,roas:4.74,tickets:5420,stays:358,reach:3.1e6,dSpend:'+64 % vs fév.',dRev:'+71 %',dRoas:'+0,44 vs cible',dT:'+68 %',dS:'+80 %',dR:'+41 %',
+   weeks:['1–7 mars','8–14','15–21','22–31'],wSpend:[9.8,12.4,11.6,17.7],wRev:[46,63,58,77]}
+};
+let charts={};
+function kill(id){if(charts[id]){charts[id].destroy();}}
+function render(p){
+ const d=D[p];
+ const k=[['Investissement paid',fmtE(d.spend),d.dSpend,'neu','sur 350 k€ annuels'],['CA attribué',fmtE(d.rev),d.dRev,'up','billetterie + séjours hôtel'],['ROAS',d.roas.toLocaleString('fr-FR'),d.dRoas,'up','cible 4,3'],['Billets vendus',fmtN(d.tickets),d.dT,'up','attribués au social'],['Séjours hôtel',fmtN(d.stays),d.dS,'up','dont Pagodes en univers panda'],['Couverture',fmtN(d.reach),d.dR,'up','personnes uniques']];
+ document.getElementById('kpis').innerHTML=k.map(x=>`<div class="card kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d ${x[3]}">${x[2]}</div><div class="t">${x[4]}</div></div>`).join('');
+ kill('cRev');charts.cRev=new Chart(document.getElementById('cRev'),{data:{labels:d.weeks,datasets:[{type:'bar',label:'CA attribué (k€)',data:d.wRev,backgroundColor:C.pink,borderRadius:4,yAxisID:'y'},{type:'line',label:'Investissement (k€)',data:d.wSpend,borderColor:C.ink,backgroundColor:C.ink,tension:.3,yAxisID:'y1'}]},options:{responsive:true,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,title:{display:true,text:'CA k€'},grid:{color:'#f0ebf9'}},y1:{beginAtZero:true,position:'right',title:{display:true,text:'Invest. k€'},grid:{display:false}},x:{grid:{display:false}}}}});
+}
+// static parts
+const alerts=[
+ ['🔥','#FDE7F1','Opportunité : le Reel « Yun Shan découvre la neige » fait 3,2× l\'engagement moyen','Proposition : booster en Spark Ads 3 jours, 1 500 €, audience familles 2-4 h de route.','Aujourd\'hui 07:12'],
+ ['⚠️','#FFF2DC','Fatigue créative sur « Pagodes · chambre panda » (Meta)','Fréquence 3,9 sur 7 jours, CTR −28 %. Proposition : basculer sur la variante « petit-déjeuner avec vue ».','Aujourd\'hui 07:12'],
+ ['✅','#E3F5EC','Offre flash « Nocturne pandas » : exclusions acheteurs bien actives','1 240 acheteurs des 30 derniers jours exclus. Aucune diffusion à des clients plein tarif.','Aujourd\'hui 07:12'],
+ ['📉','#FCE4E4','Belgique : coût par vente 2,1× la France','Proposition : garder le test jusqu\'au 31/03 puis décider (budget test).','Hier 07:10'],
+ ['💡','#EEE7FE','Commentaires : 46 questions sur l\'ouverture des Pagodes','Idée de FAQ en story + réponse épinglée. À valider par Rose.','Hier 07:10'],
+ ['✅','#E3F5EC','Rythme de dépense conforme au plan de la vague','Vague pandas : 98 % du budget prévu à J+21.','Lun. 07:09']
+];
+const al=a=>a.map(x=>`<div class="alert"><div class="ic" style="background:${x[1]}">${x[0]}</div><div><b>${x[2]}</b><div class="m">${x[3]}</div><div class="m" style="margin-top:3px">${x[4]}</div></div></div>`).join('');
+document.getElementById('alertsTop').innerHTML=al(alerts.slice(0,3));document.getElementById('alertsAll').innerHTML=al(alerts);
+document.getElementById('orgToPaid').innerHTML=[['Instagram',38,6,'61 k€'],['TikTok',44,9,'83 k€'],['Facebook',22,2,'14 k€']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('');
+new Chart(document.getElementById('cOffer'),{type:'doughnut',data:{labels:['Billets','Séjours hôtel','Offres flash','Expériences (soigneur)'],datasets:[{data:[64,24,8,4],backgroundColor:[C.ink,C.pink,C.yel,C.lav]}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'right'}},cutout:'62%'}});
+
+// paid
+new Chart(document.getElementById('cSpend'),{type:'bar',data:{labels:['Notoriété','Considération','Conversion','Remarketing'],datasets:[{label:'Meta',data:[9.1,12.4,28.6,8.2],backgroundColor:C.ink,borderRadius:4},{label:'TikTok',data:[21.3,11.2,3.1,2.5],backgroundColor:C.pink,borderRadius:4}]},options:{plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,title:{display:true,text:'k€'},grid:{color:'#f0ebf9'}}}}});
+new Chart(document.getElementById('cSocle'),{type:'line',data:{labels:['Janv.','Fév.','Mars'],datasets:[{label:'Socle always-on (k€)',data:[9.8,10.1,10.6],borderColor:C.lav,backgroundColor:C.lav,tension:.3},{label:'Vague (k€)',data:[3.2,12.8,40.9],borderColor:C.pink,backgroundColor:C.pink,tension:.3}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,grid:{color:'#f0ebf9'}},x:{grid:{display:false}}}}});
+const camps=[
+ ['Vague pandas · Notoriété','tt','Notoriété',21300,2.6e6,'4,10 €',612000,'—','—','—','ok','En cours'],
+ ['Vague pandas · Spark Ads organique','tt','Considération',11200,1.1e6,'5,20 €',288000,640,'31 k€','2,8','ok','En cours'],
+ ['Socle · Billetterie','meta','Conversion',18400,890000,'7,80 €','—',4120,'98 k€','5,3','ok','Always-on'],
+ ['Socle · Séjours hôtel','meta','Conversion',10200,410000,'8,90 €','—',358,'121 k€','11,9','ok','Always-on'],
+ ['Pagodes · chambre panda','meta','Considération',12400,980000,'6,10 €',145000,210,'39 k€','3,1','warn','Fatigue'],
+ ['Remarketing plateformes + site','meta','Remarketing',8200,240000,'11,40 €','—',1680,'52 k€','6,3','ok','En cours'],
+ ['Test Belgique','meta','Conversion',3600,160000,'8,30 €','—',96,'7 k€','1,9','bad','Test']
+];
+document.getElementById('camps').innerHTML=camps.map(c=>`<tr><td>${c[0]}</td><td><span class="pill ${c[1]=='meta'?'p-meta':'p-tt'}">${c[1]=='meta'?'Meta':'TikTok'}</span></td><td>${c[2]}</td><td class="n">${fmtE(c[3])}</td><td class="n">${fmtN(c[4])}</td><td class="n">${c[5]}</td><td class="n">${typeof c[6]=='number'?fmtN(c[6]):c[6]}</td><td class="n">${typeof c[7]=='number'?c[7].toLocaleString('fr-FR'):c[7]}</td><td class="n">${c[8]}</td><td class="n">${c[9]}</td><td><span class="pill p-${c[10]}">${c[11]}</span></td></tr>`).join('');
+
+// organique
+document.getElementById('orgKpis').innerHTML=[['Abonnés gagnés','+38 400','+46 %'],['Taux d\'engagement','6,8 %','+1,9 pt'],['Vues vidéo','14,2 M','+62 %'],['Partages','91 k','+55 %'],['Posts publiés','104','—'],['Posts boostés','17','16 %']].map(x=>`<div class="card kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d up">${x[2]}</div></div>`).join('');
+const posts=[
+ ['🐼','#EEE7FE','Reel','tt','Yun Shan découvre la neige pour la première fois','1,9 M vues','11,4 % eng.',true],
+ ['🎋','#E3F5EC','Carrousel','ig','Ce que mange Xing Yu en une journée (oui, 38 kg de bambou)','412 k portée','8,2 % eng.',true],
+ ['🐺','#FFF2DC','Reel','tt','Les loups à crinière : la course du matin','880 k vues','7,6 % eng.',false],
+ ['🏮','#FDE7F1','Story','ig','Les Pagodes en univers panda : la chambre dévoilée','264 k portée','5,1 % eng.',true],
+ ['🦜','#E7F0FF','Reel','fb','Volière : 1er vol libre devant le public','530 k vues','6,3 % eng.',false],
+ ['👩‍🔬','#EEE7FE','Vidéo','tt','Une journée avec la soigneuse des pandas','1,2 M vues','9,8 % eng.',true]
+];
+const plat={tt:'<span class="pill p-tt">TikTok</span>',ig:'<span class="pill" style="background:#FDE7F1;color:#9C2A6B">Instagram</span>',fb:'<span class="pill p-meta">Facebook</span>'};
+document.getElementById('posts').innerHTML=posts.map(p=>`<div class="post"><div class="vis" style="background:${p[1]}"><span class="fmt">${p[2]}</span><span class="plat">${plat[p[3]]}</span>${p[0]}</div><div class="b"><p>${p[4]}</p><div class="st"><span>${p[5]}</span><span>${p[6]}</span></div><div class="boost" style="color:${p[7]?C.pink:C.mut}">${p[7]?'⚡ Boosté en paid':'Organique seul'}</div></div></div>`).join('');
+new Chart(document.getElementById('cPillar'),{type:'bar',data:{labels:['Coulisses des soigneurs','Feuilleton pandas','Protection des espèces','Séjour et Pagodes','Offres et pratique'],datasets:[{label:'Engagement (%)',data:[9.1,10.4,6.2,5.0,3.1],backgroundColor:[C.lav,C.pink,C.lav,C.lav,C.lav],borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'#f0ebf9'}},y:{grid:{display:false}}}}});
+new Chart(document.getElementById('cFollow'),{type:'line',data:{labels:D.q1.weeks,datasets:[{label:'TikTok',data:[900,1100,4800,3900,1500,1400,1300,1600,5200,6100,4300,2700,2100],borderColor:C.pink,backgroundColor:C.pink,tension:.3},{label:'Instagram',data:[700,800,2400,2100,900,850,800,950,2600,3100,2200,1500,1200],borderColor:C.ink,backgroundColor:C.ink,tension:.3}]},options:{plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,grid:{color:'#f0ebf9'}},x:{grid:{display:false}}}}});
+
+// audiences
+const auds=[
+ ['Familles « sans stress », 2-4 h de route','Prospection',24800,'3,9 M','1,4 %','24 €','4,2','Le volume'],
+ ['Familles engagées (animaux, nature)','Prospection',14100,'1,6 M','1,9 %','19 €','5,1','Meilleur CTR de la prospection'],
+ ['Similaires 1 % acheteurs billetterie et séjours','Similaires',12600,'480 k','1,7 %','16 €','6,0','La plus rentable en prospection'],
+ ['Similaires 3-5 % vidéo engagés','Similaires',7900,'1,4 M','1,2 %','27 €','3,7','À surveiller'],
+ ['Remarketing plateformes (vues, abonnés)','Remarketing',5100,'610 k','2,3 %','12 €','7,4','Garder'],
+ ['Remarketing site (panier, séjour consulté)','Remarketing',3100,'86 k','3,8 %','8 €','11,2','Augmenter le budget']
+];
+document.getElementById('auds').innerHTML=auds.map(a=>`<tr><td>${a[0]}</td><td><span class="pill p-lav">${a[1]}</span></td><td class="n">${fmtE(a[2])}</td><td class="n">${a[3]}</td><td class="n">${a[4]}</td><td class="n">${a[5]}</td><td class="n">${a[6]}</td><td>${a[7]}</td></tr>`).join('');
+document.getElementById('excl').innerHTML=[['Acheteurs billetterie des 30 derniers jours','12 400'],['Acheteurs séjours hôtel des 60 derniers jours','2 150'],['Exclusions croisées billetterie / séjour hôtel','Actives'],['Salariés et prestataires','Liste à jour']].map(e=>`<tr><td>${e[0]}</td><td class="n"><span class="pill p-ok">${e[1]}</span></td></tr>`).join('');
+new Chart(document.getElementById('cZone'),{type:'bar',data:{labels:['Centre-Val de Loire','Île-de-France','Pays de la Loire','Nouvelle-Aquitaine','Autres 2-4 h','Belgique (test)','Suisse (test)'],datasets:[{label:'Ventes',data:[3120,2880,1240,980,1160,96,58],backgroundColor:[C.ink,C.ink,C.ink,C.ink,C.ink,C.pink,C.pink],borderRadius:4}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'#f0ebf9'}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
+
+// tests
+const tests=[
+ ['T1 · Mars','Socle + vague contre vague seule','Brand lift sur la vague pandas, même budget par cellule','En cours','warn','Premiers résultats : +6 pts de mémorisation pour la cellule socle + vague.'],
+ ['T2 · Juin','Spark Ads contre publicité classique','TikTok : coût par vue complète et ventes','Prévu','lav','Budget réservé : 12 k€.'],
+ ['T3 · Sept.','Créa hôtel « animal » contre créa « chambre »','Meta : réservations de séjours hôtel','Prévu','lav','Budget réservé : 12 k€.']
+];
+document.getElementById('tests').innerHTML=tests.map(t=>`<div class="card"><div class="l" style="font-size:12px;color:${C.mut};font-weight:700">${t[0]}</div><h3 style="margin:6px 0">${t[1]}</h3><div style="font-size:13px;color:${C.mut}">${t[2]}</div><div style="margin:10px 0"><span class="pill p-${t[4]}">${t[3]}</span></div><div style="font-size:12px">${t[5]}</div></div>`).join('');
+document.getElementById('learn').innerHTML=[['Le prénom du panda dans les 2 premières secondes double la vue complète','A/B sur 4 Reels, TikTok','Toutes les accroches commencent par l\'animal nommé'],['La chambre seule ne vend pas, l\'expérience oui','CTR « animal » 2,3× « chambre »','Créas séjour hôtel centrées sur les pandas'],['Les promos fâchent les acheteurs récents','Commentaires négatifs −80 % après exclusion','Exclusion des acheteurs sur chaque offre flash']].map(l=>`<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td></tr>`).join('');
+
+// nav + period
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('t-'+b.dataset.t).classList.add('on');});
+document.getElementById('period').onchange=e=>render(e.target.value);
+render('q1');
+</script>
+</body>
+</html>
