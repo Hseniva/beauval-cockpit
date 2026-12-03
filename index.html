@@ -45,6 +45,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
 .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600}.flow span{background:var(--lav2);padding:8px 12px;border-radius:10px}.flow i{color:var(--pink);font-style:normal;font-weight:800}
 footer{text-align:center;font-size:11px;color:var(--mut);padding:24px}
 canvas{max-height:300px}
+.sl-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.sl-bar button{font:inherit;font-size:12px;font-weight:700;background:var(--lav2);color:var(--ink);border:0;border-radius:999px;padding:7px 12px;cursor:pointer}
+.sl-bar button.on{background:var(--ink);color:#fff}.sl-bar a{margin-left:auto;font-size:12px;font-weight:700;color:var(--pink);text-decoration:none}
+.sl-frame{width:100%;height:calc(100vh - 230px);min-height:640px;border:1px solid #ece6f8;border-radius:14px;background:#fff;display:block}
 </style>
 </head>
 <body>
@@ -70,6 +74,7 @@ canvas{max-height:300px}
   <button data-t="aud">Audiences</button>
   <button data-t="tests">Tests &amp; apprentissages</button>
   <button data-t="agent">Agent IA</button>
+  <button data-t="sl">Social Listening</button>
 </nav>
 <main>
 
@@ -149,6 +154,25 @@ canvas{max-height:300px}
       </tbody></table>
     </div>
   </div>
+</section>
+<!-- SOCIAL LISTENING -->
+<section class="tab" id="t-sl">
+  <div class="card" style="margin-bottom:16px"><h3>Social Listening · Rapport social Beauval 2027</h3>
+    <div class="note" style="margin:0 0 12px">Analyse des réseaux de Beauval, de la concurrence, des avis visiteurs et des créateurs : ce qui marche, ce qui marche moins, et le plan d'action qui en découle.</div>
+    <div class="sl-bar" id="slBar">
+      <button class="on" data-p="/">Accueil</button>
+      <button data-p="/competition">01 · La compétition</button>
+      <button data-p="/beauval-reseaux">02 · Beauval sur les réseaux</button>
+      <button data-p="/beauval-parc">03 · Beauval, le parc</button>
+      <button data-p="/apprendre">04 · Apprendre sans ennuyer</button>
+      <button data-p="/createurs">05 · Les créateurs</button>
+      <button data-p="/plan">06 · Le plan d'action</button>
+      <button data-p="/explorer">Explorer</button>
+      <button data-p="/methode">Méthode</button>
+      <a id="slOpen" href="https://beamish-malabi-c25ca1.netlify.app/" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a>
+    </div>
+  </div>
+  <iframe class="sl-frame" id="slFrame" title="Rapport social Beauval 2027" loading="lazy" data-src="https://beamish-malabi-c25ca1.netlify.app/"></iframe>
 </section>
 </main>
 <footer>Démo · données fictives générées pour la présentation du 9 décembre 2026 · Studio Sérendipité pour le ZooParc de Beauval</footer>
@@ -244,6 +268,14 @@ document.getElementById('learn').innerHTML=[['Le prénom du panda dans les 2 pre
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('t-'+b.dataset.t).classList.add('on');});
 document.getElementById('period').onchange=e=>render(e.target.value);
 render('q1');
+</script>
+<script>
+(function(){const B='https://beamish-malabi-c25ca1.netlify.app',f=document.getElementById('slFrame'),o=document.getElementById('slOpen');
+function load(){if(!f.src)f.src=f.dataset.src}
+document.querySelector('nav button[data-t="sl"]').addEventListener('click',load);
+if(location.hash==='#social-listening'){setTimeout(()=>document.querySelector('nav button[data-t="sl"]').click(),0)}
+document.querySelectorAll('#slBar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#slBar button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f.src=B+b.dataset.p;o.href=B+b.dataset.p});
+})();
 </script>
 </body>
 </html>
