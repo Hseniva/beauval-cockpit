@@ -223,7 +223,7 @@ function render(p){
 }
 // static parts
 const alerts=[
- ['🔥','#FDE7F1','Opportunité : le Reel « Yun Shan découvre la neige » fait 3,2× l\'engagement moyen','Proposition : booster en Spark Ads 3 jours, 1 500 €, audience familles 2-4 h de route.','Aujourd\'hui 07:12'],
+ ['🔥','#FDE7F1','Opportunité : le Reel « Ziyu découvre la neige » fait 3,2× l\'engagement moyen','Proposition : booster en Spark Ads 3 jours, 1 500 €, audience familles 2-4 h de route.','Aujourd\'hui 07:12'],
  ['⚠️','#FFF2DC','Fatigue créative sur « Pagodes · chambre panda » (Meta)','Fréquence 3,9 sur 7 jours, CTR −28 %. Proposition : basculer sur la variante « petit-déjeuner avec vue ».','Aujourd\'hui 07:12'],
  ['✅','#E3F5EC','Offre flash « Nocturne pandas » : exclusions acheteurs bien actives','1 240 acheteurs des 30 derniers jours exclus. Aucune diffusion à des clients plein tarif.','Aujourd\'hui 07:12'],
  ['📉','#FCE4E4','Belgique : coût par vente 2,1× la France','Proposition : garder le test jusqu\'au 31/03 puis décider (budget test).','Hier 07:10'],
@@ -252,8 +252,8 @@ document.getElementById('camps').innerHTML=camps.map(c=>`<tr><td>${c[0]}</td><td
 // organique
 document.getElementById('orgKpis').innerHTML=[['Abonnés gagnés','+38 400','+46 %'],['Taux d\'engagement','6,8 %','+1,9 pt'],['Vues vidéo','14,2 M','+62 %'],['Partages','91 k','+55 %'],['Posts publiés','104','—'],['Posts boostés','17','16 %']].map(x=>`<div class="card kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d up">${x[2]}</div></div>`).join('');
 const posts=[
- ['🐼','#EEE7FE','Reel','tt','Yun Shan découvre la neige pour la première fois','1,9 M vues','11,4 % eng.',true],
- ['🎋','#E3F5EC','Carrousel','ig','Ce que mange Xing Yu en une journée (oui, 38 kg de bambou)','412 k portée','8,2 % eng.',true],
+ ['🐼','#EEE7FE','Reel','tt','Ziyu découvre la neige pour la première fois','1,9 M vues','11,4 % eng.',true],
+ ['🎋','#E3F5EC','Carrousel','ig','Ce que mange Xingyun en une journée (oui, 38 kg de bambou)','412 k portée','8,2 % eng.',true],
  ['🐺','#FFF2DC','Reel','tt','Les loups à crinière : la course du matin','880 k vues','7,6 % eng.',false],
  ['🏮','#FDE7F1','Story','ig','Les Pagodes en univers panda : la chambre dévoilée','264 k portée','5,1 % eng.',true],
  ['🦜','#E7F0FF','Reel','fb','Volière : 1er vol libre devant le public','530 k vues','6,3 % eng.',false],
