@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cockpit Beauval · Connexion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#320064;--pink:#D7619C;--lav:#B9A0FA;--lav2:#EEE7FE;--yel:#F2C230;--bg:#F7F4FD;--mut:#6B5B86;--bad:#D14343}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--ink);display:grid;place-items:center;padding:24px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 85% 10%,rgba(215,97,156,.35),transparent 70%),radial-gradient(50% 50% at 10% 95%,rgba(185,160,250,.3),transparent 70%);pointer-events:none}
+.box{position:relative;width:100%;max-width:400px;background:#fff;border-radius:18px;padding:34px 30px 28px;box-shadow:0 20px 60px rgba(20,0,50,.35)}
+.tag{display:inline-block;background:var(--lav2);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+h1{font-size:22px;font-weight:800;margin:14px 0 4px;line-height:1.25}
+h1 span{color:var(--pink)}
+.sub{font-size:13px;color:var(--mut);margin:0 0 24px}
+label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:0 0 6px}
+input{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:1px solid #ddd3f3;border-radius:10px;color:var(--ink);background:#fff;margin-bottom:16px;outline:none}
+input:focus{border-color:var(--lav);box-shadow:0 0 0 3px var(--lav2)}
+button{width:100%;font:inherit;font-size:15px;font-weight:700;color:#fff;background:var(--ink);border:0;border-radius:10px;padding:12px;cursor:pointer;margin-top:4px}
+button:hover{background:#45108a}button:disabled{opacity:.6;cursor:wait}
+.err{min-height:20px;font-size:13px;font-weight:600;color:var(--bad);margin-top:12px;text-align:center}
+.foot{font-size:11px;color:var(--mut);text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<form class="box" id="f" autocomplete="on">
+  <span class="tag">Accès privé</span>
+  <h1>Cockpit <span>ZooParc de Beauval</span></h1>
+  <p class="sub">Social media 2027 · Studio Sérendipité</p>
+  <label for="u">Identifiant</label>
+  <input id="u" name="username" autocomplete="username" required autofocus>
+  <label for="p">Mot de passe</label>
+  <input id="p" name="password" type="password" autocomplete="current-password" required>
+  <button id="b" type="submit">Se connecter</button>
+  <div class="err" id="e" role="alert"></div>
+  <div class="foot">Document confidentiel. Merci de ne pas partager vos accès.</div>
+</form>
+<script id="vault" type="application/json">"__PAYLOAD__"</script>
+<script>
+(function(){
+  var P = JSON.parse(document.getElementById('vault').textContent);
+  var SK = 'beauval-cockpit-key';
+  var un = function(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); };
+  var enc = new TextEncoder();
+
+  function derive(user, pass){
+    return crypto.subtle.importKey('raw', enc.encode(user.trim().toLowerCase() + '\n' + pass), 'PBKDF2', false, ['deriveKey'])
+      .then(function(base){
+        return crypto.subtle.deriveKey({name:'PBKDF2', salt:un(P.salt), iterations:P.iter, hash:'SHA-256'},
+          base, {name:'AES-GCM', length:256}, true, ['decrypt']);
+      });
+  }
+  function open(key){
+    return crypto.subtle.decrypt({name:'AES-GCM', iv:un(P.iv)}, key, un(P.ct)).then(function(buf){
+      return crypto.subtle.exportKey('raw', key).then(function(raw){
+        try { sessionStorage.setItem(SK, btoa(String.fromCharCode.apply(null, new Uint8Array(raw)))); } catch(e){}
+        var html = new TextDecoder().decode(buf);
+        var out = '<button id="cockpit-logout" style="position:fixed;right:14px;bottom:14px;z-index:9999;font:600 12px Inter,system-ui,sans-serif;background:#320064;color:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(50,0,100,.25)">Déconnexion</button>'
+          + '<script>document.getElementById("cockpit-logout").onclick=function(){try{sessionStorage.removeItem("' + SK + '")}catch(e){}location.reload()}<\/script>';
+        html = html.replace(/<\/body>/i, out + '</body>');
+        document.open(); document.write(html); document.close();
+      });
+    });
+  }
+
+  // Already logged in during this browser session?
+  try {
+    var saved = sessionStorage.getItem(SK);
+    if (saved) {
+      document.documentElement.style.visibility = 'hidden';
+      var resume = function(){
+        crypto.subtle.importKey('raw', un(saved), {name:'AES-GCM'}, true, ['decrypt'])
+          .then(open).catch(function(){
+            try { sessionStorage.removeItem(SK); } catch(e){}
+            document.documentElement.style.visibility = '';
+          });
+      };
+      if (document.readyState === 'complete') resume(); else window.addEventListener('load', resume);
+    }
+  } catch(e){}
+
+  var f = document.getElementById('f'), b = document.getElementById('b'), e = document.getElementById('e');
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    e.textContent = ''; b.disabled = true; b.textContent = 'Vérification…';
+    derive(document.getElementById('u').value, document.getElementById('p').value)
+      .then(open)
+      .catch(function(){
+        b.disabled = false; b.textContent = 'Se connecter';
+        e.textContent = 'Identifiant ou mot de passe incorrect.';
+        document.getElementById('p').value = ''; document.getElementById('p').focus();
+      });
+  });
+})();
+</script>
+</body>
+</html>
